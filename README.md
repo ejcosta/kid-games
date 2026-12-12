@@ -7,7 +7,21 @@ sem publicidade e sem pedidos à internet (funciona offline depois de abrir).
 
 | Jogo | Para | Pasta |
 |------|------|-------|
+| 🏙️🚓 Cidade 3D | João (7 anos) | [`games/cidade-3d`](games/cidade-3d/) |
 | 🚓🚒 Cidade dos Heróis | João (7 anos) | [`games/cidade`](games/cidade/) |
+
+### Cidade 3D
+Uma cidade 3D com estradas, cruzamentos, semáforos, sinais STOP, peões (estilo Lego)
+e trânsito que respeita os semáforos. Colisões com física (cannon-es): carros, caixotes do lixo e cones
+podem ser empurrados.
+
+- **🚓 Polícia** — perseguir o ladrão em fuga e tocar-lhe 3 vezes (ou ficar encostado) para o apanhar.
+- **🚒 Bombeiros** — ir até ao fogo (caixote do lixo ou prédio inteiro) e apagar com água.
+  A água aponta sozinha para o fogo mais perto quando o camião está parado perto; o botão 💧 / Espaço também lança água.
+
+Controlos: botões no ecrã (◀ ▶ para virar, ⬆ acelerar, ⬇ travar/marcha-atrás) ou setas/WASD + Espaço.
+Seta amarela e minimapa mostram para onde ir. Em tablets desliga as sombras para correr mais leve.
+Bibliotecas incluídas em `games/cidade-3d/lib` (three.js r187 e cannon-es 0.20, licença MIT), sem CDN.
 
 ### Cidade dos Heróis
 Uma cidade feita de peças de Lego com quatro modos:
@@ -23,7 +37,7 @@ Cada missão dá uma ⭐. As instruções também são ditas em voz alta (voz pt
 
 ## Correr localmente
 
-Abrir `index.html` no browser, ou:
+Os jogos 3D usam módulos JavaScript, por isso é preciso um servidor (não basta abrir o ficheiro):
 
 ```sh
 python3 -m http.server 8000
