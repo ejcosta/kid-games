@@ -47,7 +47,13 @@
   #minimap { width: clamp(110px, 24vmin, 200px); height: clamp(110px, 24vmin, 200px); border-radius: 2vmin;
     border: 3px solid rgba(255,255,255,.85); box-shadow: 0 .6vmin 1.5vmin rgba(0,0,0,.35); background: #6ab04c; }
 
-  #banner { position: absolute; left: 50%; top: 16%; transform: translateX(-50%); z-index: 15;
+  #guide { position: absolute; left: 50%; top: 1.5vmin; transform: translateX(-50%); z-index: 11; pointer-events: none;
+    display: flex; flex-direction: column; align-items: center; gap: .3vmin; }
+  #guideArrow { width: clamp(54px, 11vmin, 96px); height: clamp(54px, 11vmin, 96px); filter: drop-shadow(0 .5vmin .6vmin rgba(0,0,0,.45));
+    transition: transform .12s linear; }
+  #guideDist { background: rgba(0,0,0,.55); color: #fff; font-weight: bold; border-radius: 2vmin; padding: .2vmin 1.6vmin;
+    font-size: clamp(14px, 2.8vmin, 24px); }
+  #banner { position: absolute; left: 50%; top: 24%; transform: translateX(-50%); z-index: 15;
     background: rgba(255,255,255,.95); color: #222; border-radius: 4vmin; padding: 1.5vmin 4vmin;
     font-size: clamp(20px, 5vmin, 44px); font-weight: bold; text-align: center; pointer-events: none;
     box-shadow: 0 1vmin 2vmin rgba(0,0,0,.3); white-space: nowrap; }
@@ -87,6 +93,10 @@
   <canvas id="minimap" width="200" height="200"></canvas>
 </div>
 
+<div id="guide" class="hidden">
+  <svg id="guideArrow" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 6 L88 58 L64 58 L64 94 L36 94 L36 58 L12 58 Z" fill="#ffd400" stroke="#3a2a00" stroke-width="6" stroke-linejoin="round"/></svg>
+  <span id="guideDist"></span>
+</div>
 <div id="banner" class="hidden"></div>
 
 <div id="ctlLeft" class="ctl hidden">
