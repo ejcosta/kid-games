@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jogos lá de casa</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; font-family: "Trebuchet MS", "Segoe UI", system-ui, sans-serif;
+    background: linear-gradient(#ffecb3, #ffe082); color: #333; padding: 4vmin; }
+  h1 { text-align: center; font-size: clamp(30px, 7vmin, 60px); margin: 2vmin 0 4vmin; color: #e65100;
+    text-shadow: 0 3px 0 #fff; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 4vmin;
+    max-width: 1100px; margin: 0 auto; }
+  .card { display: block; text-decoration: none; color: #fff; border-radius: 28px; padding: 28px 20px;
+    text-align: center; box-shadow: 0 10px 0 rgba(0,0,0,.2); transition: transform .1s; }
+  .card:active { transform: translateY(6px); box-shadow: 0 4px 0 rgba(0,0,0,.2); }
+  .card .ico { font-size: 96px; line-height: 1.1; }
+  .card h2 { margin: 10px 0 4px; font-size: 30px; }
+  .card p { margin: 0; font-size: 18px; opacity: .95; }
+  .soon { background: #bdbdbd; }
+</style>
+</head>
+<body>
+  <h1>🎮 Jogos lá de casa</h1>
+  <div class="grid">
+    <!-- Para adicionar um jogo novo: criar games/<nome>/index.html e um cartão aqui. -->
+    <a class="card" style="background:#1e88e5" href="games/cidade/">
+      <div class="ico">🚓🚒</div>
+      <h2>Cidade dos Heróis</h2>
+      <p>Do João · polícia, bombeiros, Lego e espaço</p>
+    </a>
+    <div class="card soon">
+      <div class="ico">❓</div>
+      <h2>Em breve…</h2>
+      <p>Mais jogos a caminho!</p>
+    </div>
+  </div>
+</body>
+</html>

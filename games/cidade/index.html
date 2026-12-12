@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#2e7d32">
+<title>Cidade dos Heróis</title>
+<style>
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #1b5e20;
+    font-family: "Trebuchet MS", "Segoe UI", system-ui, sans-serif;
+    user-select: none; -webkit-user-select: none; touch-action: none; }
+  #game { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+
+  .hidden { display: none !important; }
+
+  /* Ecrã inicial */
+  #menu { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center;
+    justify-content: center; gap: 2vh; background: linear-gradient(#64b5f6, #bbdefb 60%, #81c784 60%, #4caf50);
+    padding: 2vh 2vw; }
+  #menu h1 { margin: 0; font-size: clamp(28px, 7vmin, 64px); color: #fff;
+    text-shadow: 0 4px 0 #1565c0, 0 6px 10px rgba(0,0,0,.3); letter-spacing: 1px; text-align: center; }
+  #menu .stars { font-size: clamp(22px, 5vmin, 42px); color: #fff; text-shadow: 0 3px 0 #f57f17; }
+  .modes { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2.5vmin; width: min(96vw, 1000px); }
+  @media (max-aspect-ratio: 1/1) { .modes { grid-template-columns: repeat(2, 1fr); } }
+  .mode { border: none; border-radius: 4vmin; padding: 2.5vmin 1vmin; cursor: pointer; color: #fff;
+    display: flex; flex-direction: column; align-items: center; gap: 1vmin;
+    font: inherit; font-size: clamp(18px, 3.6vmin, 32px); font-weight: bold;
+    box-shadow: 0 1.2vmin 0 rgba(0,0,0,.25); transition: transform .1s; }
+  .mode:active { transform: translateY(.8vmin) scale(.97); box-shadow: 0 .4vmin 0 rgba(0,0,0,.25); }
+  .mode .ico { font-size: clamp(48px, 13vmin, 120px); line-height: 1.1; }
+  .mode.police { background: #1e88e5; }
+  .mode.fire { background: #e53935; }
+  .mode.build { background: #fb8c00; }
+  .mode.space { background: #5e35b1; }
+  #menu .back { color: #fff; font-size: clamp(14px, 2.6vmin, 22px); text-decoration: none;
+    background: rgba(0,0,0,.25); padding: 1vmin 3vmin; border-radius: 3vmin; }
+
+  /* Barra de cima durante o jogo */
+  #hud { position: absolute; top: 0; left: 0; right: 0; display: flex; align-items: center; gap: 2vmin;
+    padding: 1.5vmin 2vmin; pointer-events: none; }
+  #hud button, .round { pointer-events: auto; border: none; cursor: pointer; border-radius: 50%;
+    width: clamp(48px, 10vmin, 84px); height: clamp(48px, 10vmin, 84px);
+    font-size: clamp(26px, 5.5vmin, 46px); background: rgba(255,255,255,.9);
+    box-shadow: 0 .6vmin 0 rgba(0,0,0,.25); display: flex; align-items: center; justify-content: center; padding: 0; }
+  #hud button:active, .round:active { transform: translateY(.4vmin); }
+  #hud .spacer { flex: 1; }
+  #hudStars { pointer-events: none; background: rgba(0,0,0,.45); color: #ffeb3b; font-weight: bold;
+    border-radius: 4vmin; padding: .8vmin 2.5vmin; font-size: clamp(20px, 5vmin, 40px); }
+
+  /* Mensagem grande */
+  #banner { position: absolute; left: 50%; top: 14%; transform: translateX(-50%);
+    background: rgba(255,255,255,.95); color: #222; border-radius: 4vmin; padding: 1.5vmin 4vmin;
+    font-size: clamp(20px, 5vmin, 44px); font-weight: bold; text-align: center; pointer-events: none;
+    box-shadow: 0 1vmin 2vmin rgba(0,0,0,.3); transition: opacity .3s; white-space: nowrap; }
+
+  /* Comando direcional */
+  #pad { position: absolute; right: 2vmin; bottom: 2vmin; width: clamp(150px, 34vmin, 260px);
+    height: clamp(150px, 34vmin, 260px); display: grid; grid-template: repeat(3, 1fr) / repeat(3, 1fr);
+    gap: 1vmin; opacity: .7; }
+  #pad button { border: none; border-radius: 2.5vmin; background: rgba(255,255,255,.85);
+    font-size: clamp(26px, 7vmin, 56px); color: #333; box-shadow: 0 .8vmin 0 rgba(0,0,0,.3); padding: 0; cursor: pointer; }
+  #pad button.on { background: #ffeb3b; transform: translateY(.5vmin); box-shadow: 0 .3vmin 0 rgba(0,0,0,.3); }
+  #pad .u { grid-area: 1 / 2; } #pad .l { grid-area: 2 / 1; } #pad .r { grid-area: 2 / 3; } #pad .d { grid-area: 3 / 2; }
+
+  /* Escolher edifício */
+  #picker { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+    background: rgba(0,0,0,.45); }
+  #picker .box { background: #fff8e1; border-radius: 4vmin; padding: 3vmin; display: grid;
+    grid-template-columns: repeat(4, 1fr); gap: 2.5vmin; box-shadow: 0 2vmin 4vmin rgba(0,0,0,.4); }
+  #picker .box button { border: none; border-radius: 3vmin; background: #fff; cursor: pointer;
+    font-size: clamp(48px, 14vmin, 120px); width: clamp(80px, 20vmin, 180px); height: clamp(80px, 20vmin, 180px);
+    box-shadow: 0 1vmin 0 rgba(0,0,0,.2); padding: 0; }
+  #picker .box button:active { transform: translateY(.6vmin); }
+  #picker .close { position: absolute; top: 2vmin; right: 2vmin; }
+</style>
+</head>
+<body>
+<canvas id="game"></canvas>
+
+<div id="menu">
+  <h1>🏙️ Cidade dos Heróis</h1>
+  <div class="stars">⭐ <span id="menuStars">0</span></div>
+  <div class="modes">
+    <button class="mode police" data-mode="police"><span class="ico">🚓</span>Polícia</button>
+    <button class="mode fire" data-mode="fire"><span class="ico">🚒</span>Bombeiros</button>
+    <button class="mode build" data-mode="build"><span class="ico">🏗️</span>Construir</button>
+    <button class="mode space" data-mode="space"><span class="ico">🚀</span>Espaço</button>
+  </div>
+  <a class="back" href="../../">⬅ Todos os jogos</a>
+</div>
+
+<div id="hud" class="hidden">
+  <button id="btnHome" aria-label="Início">🏠</button>
+  <div id="hudStars">⭐ 0</div>
+  <div class="spacer"></div>
+  <button id="btnSound" aria-label="Som">🔊</button>
+</div>
+
+<div id="banner" class="hidden"></div>
+
+<div id="pad" class="hidden">
+  <button class="u" data-dir="up" aria-label="Cima">▲</button>
+  <button class="l" data-dir="left" aria-label="Esquerda">◀</button>
+  <button class="r" data-dir="right" aria-label="Direita">▶</button>
+  <button class="d" data-dir="down" aria-label="Baixo">▼</button>
+</div>
+
+<div id="picker" class="hidden">
+  <button class="round close" id="pickerClose" aria-label="Fechar">✖️</button>
+  <div class="box">
+    <button data-type="casa" aria-label="Casa">🏠</button>
+    <button data-type="predio" aria-label="Prédio">🏢</button>
+    <button data-type="hospital" aria-label="Hospital">🏥</button>
+    <button data-type="escola" aria-label="Escola">🏫</button>
+  </div>
+</div>
+
+<script src="game.js"></script>
+</body>
+</html>
