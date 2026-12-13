@@ -19,21 +19,27 @@
   .card h2 { margin: 10px 0 4px; font-size: 30px; }
   .card p { margin: 0; font-size: 18px; opacity: .95; }
   .soon { background: #bdbdbd; }
+  .card .ver { display: inline-block; margin-top: 14px; background: rgba(0,0,0,.25); border-radius: 14px;
+    padding: 4px 12px; font-size: 15px; font-weight: bold; }
+  .card .ver:empty { display: none; }
 </style>
 </head>
 <body>
   <h1>🎮 Jogos lá de casa</h1>
   <div class="grid">
-    <!-- Para adicionar um jogo novo: criar games/<nome>/index.html e um cartão aqui. -->
-    <a class="card" style="background:#0d47a1" href="games/cidade-3d/">
+    <!-- Para adicionar um jogo novo: criar games/<nome>/index.html e games/<nome>/version.js,
+         um cartão aqui (com data-game="<nome>") e o <script> do version.js no fim da página. -->
+    <a class="card" style="background:#0d47a1" href="games/cidade-3d/" data-game="cidade-3d">
       <div class="ico">🏙️🚓</div>
       <h2>Cidade 3D</h2>
       <p>Do João · conduzir a polícia e os bombeiros numa cidade 3D</p>
+      <span class="ver"></span>
     </a>
-    <a class="card" style="background:#1e88e5" href="games/cidade/">
+    <a class="card" style="background:#1e88e5" href="games/cidade/" data-game="cidade">
       <div class="ico">🚓🚒</div>
       <h2>Cidade dos Heróis</h2>
       <p>Do João · polícia, bombeiros, Lego e espaço</p>
+      <span class="ver"></span>
     </a>
     <div class="card soon">
       <div class="ico">❓</div>
@@ -41,5 +47,18 @@
       <p>Mais jogos a caminho!</p>
     </div>
   </div>
+  <!-- Versões: cada jogo tem a sua em games/<nome>/version.js -->
+  <script src="games/cidade-3d/version.js"></script>
+  <script src="games/cidade/version.js"></script>
+  <script>
+    function dataPT(iso) { var d = iso.split('-'); return d[2] + '/' + d[1] + '/' + d[0]; }
+    document.querySelectorAll('[data-game]').forEach(function (card) {
+      var v = (window.GAME_VERSIONS || {})[card.dataset.game];
+      var el = card.querySelector('.ver');
+      if (!v || !el) return;
+      el.textContent = 'v' + v.versao + ' · ' + dataPT(v.data);
+      el.title = v.historico.map(function (h) { return 'v' + h.versao + ' (' + dataPT(h.data) + '): ' + h.notas; }).join('\n');
+    });
+  </script>
 </body>
 </html>

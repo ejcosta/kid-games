@@ -75,6 +75,7 @@
     box-shadow: 0 1vmin 0 rgba(0,0,0,.2); padding: 0; }
   #picker .box button:active { transform: translateY(.6vmin); }
   #picker .close { position: absolute; top: 2vmin; right: 2vmin; }
+  #menu .ver { color: #fff; opacity: .8; font-size: clamp(12px, 2vmin, 16px); text-shadow: 0 1px 2px rgba(0,0,0,.5); }
 </style>
 </head>
 <body>
@@ -90,6 +91,7 @@
     <button class="mode space" data-mode="space"><span class="ico">🚀</span>Espaço</button>
   </div>
   <a class="back" href="../../">⬅ Todos os jogos</a>
+  <div class="ver" id="menuVer"></div>
 </div>
 
 <div id="hud" class="hidden">
@@ -118,6 +120,11 @@
   </div>
 </div>
 
+<script src="version.js"></script>
+<script>
+  (function () { var v = (window.GAME_VERSIONS || {})['cidade'];
+    if (v) document.getElementById('menuVer').textContent = 'v' + v.versao; })();
+</script>
 <script src="game.js"></script>
 </body>
 </html>
