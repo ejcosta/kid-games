@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#5d4037">
+<title>Xadrez — Pai contra João</title>
+<style>
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; height: 100%; }
+  body { font-family: "Trebuchet MS", "Segoe UI", system-ui, sans-serif; color: #3e2723;
+    background: radial-gradient(circle at 50% 30%, #a1887f, #4e342e); overflow: hidden;
+    user-select: none; -webkit-user-select: none; }
+  .hidden { display: none !important; }
+  button { font: inherit; cursor: pointer; }
+
+  /* ---------- Ecrãs (menu, criar, entrar) ---------- */
+  .screen { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center;
+    justify-content: center; gap: 2.5vh; padding: 3vh 4vw; overflow-y: auto; text-align: center; }
+  .screen h1 { margin: 0; color: #fff; font-size: clamp(30px, 7vmin, 64px); text-shadow: 0 4px 0 #3e2723; }
+  .screen h2 { margin: 0; color: #fff; font-size: clamp(22px, 4.5vmin, 40px); text-shadow: 0 3px 0 #3e2723; }
+  .screen p { margin: 0; color: #fff; font-size: clamp(16px, 3vmin, 24px); max-width: 700px; }
+  .big { border: none; border-radius: 4vmin; padding: 2.2vmin 5vmin; color: #fff; font-weight: bold;
+    font-size: clamp(20px, 4.2vmin, 36px); box-shadow: 0 1vmin 0 rgba(0,0,0,.3); min-width: 40vmin;
+    display: inline-flex; align-items: center; justify-content: center; gap: 2vmin; }
+  .big:active { transform: translateY(.7vmin); box-shadow: 0 .3vmin 0 rgba(0,0,0,.3); }
+  .big .ico { font-size: 1.6em; }
+  .verde { background: #43a047; } .azul { background: #1e88e5; } .laranja { background: #fb8c00; }
+  .roxo { background: #8e24aa; } .cinza { background: #757575; } .vermelho { background: #e53935; }
+  .row { display: flex; gap: 3vmin; flex-wrap: wrap; justify-content: center; }
+  .back { color: #fff; font-size: clamp(14px, 2.6vmin, 22px); text-decoration: none; border: none;
+    background: rgba(0,0,0,.35); padding: 1.2vmin 3vmin; border-radius: 3vmin; }
+  .nome { font: inherit; font-size: clamp(22px, 4.5vmin, 40px); padding: 1.5vmin 3vmin; border-radius: 3vmin;
+    border: 4px solid #fff; width: min(80vw, 420px); text-align: center; }
+  .chip { border: 3px solid #fff; background: rgba(255,255,255,.2); color: #fff; border-radius: 3vmin;
+    padding: 1vmin 3vmin; font-size: clamp(18px, 3.5vmin, 28px); font-weight: bold; }
+  .chip.on { background: #fff; color: #4e342e; }
+  .codigo { font-size: clamp(56px, 16vmin, 140px); font-weight: bold; letter-spacing: .15em; color: #fff;
+    background: #3e2723; border-radius: 4vmin; padding: 1vmin 5vmin; text-shadow: 0 4px 0 #000; }
+  #qr { background: #fff; padding: 12px; border-radius: 16px; line-height: 0; }
+  #qr img, #qr svg { width: min(44vmin, 260px); height: auto; }
+  .link { color: #fff; font-size: clamp(13px, 2.2vmin, 18px); word-break: break-all; opacity: .85; }
+  .espera { color: #fff; font-size: clamp(18px, 3.5vmin, 28px); }
+  .espera::after { content: ''; animation: dots 1.5s steps(4) infinite; }
+  @keyframes dots { 0% { content: ''; } 25% { content: '.'; } 50% { content: '..'; } 75% { content: '...'; } }
+  .digits { font: inherit; font-size: clamp(48px, 13vmin, 110px); font-weight: bold; letter-spacing: .2em;
+    width: min(80vw, 5.2em); text-align: center; border-radius: 4vmin; border: 5px solid #fff; padding: 0 .2em; }
+  .teclado { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2vmin; }
+  .teclado button { border: none; border-radius: 3vmin; background: #fff; color: #4e342e; font-weight: bold;
+    font-size: clamp(26px, 6vmin, 50px); width: clamp(64px, 15vmin, 110px); height: clamp(56px, 11vmin, 90px);
+    box-shadow: 0 .8vmin 0 rgba(0,0,0,.3); }
+  .teclado button:active { transform: translateY(.6vmin); box-shadow: 0 .2vmin 0 rgba(0,0,0,.3); }
+  .erro { background: #ffebee; color: #b71c1c; border-radius: 3vmin; padding: 1.5vmin 3vmin;
+    font-size: clamp(16px, 3vmin, 24px); font-weight: bold; }
+
+  /* ---------- Jogo ---------- */
+  #jogo { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: 2vmin;
+    padding: 1vmin; }
+  #lado { display: flex; flex-direction: column; gap: 1.5vmin; width: min(38vw, 360px); }
+  #tabWrap { position: relative; }
+  #tabuleiro { display: grid; grid-template-columns: repeat(8, 1fr); grid-template-rows: repeat(8, 1fr);
+    border: 1.2vmin solid #3e2723; border-radius: 1.5vmin; overflow: hidden; touch-action: manipulation;
+    box-shadow: 0 1.5vmin 3vmin rgba(0,0,0,.45); }
+  .sq { position: relative; display: flex; align-items: center; justify-content: center; cursor: pointer; }
+  .sq.claro { background: #f0d9b5; } .sq.escuro { background: #b58863; }
+  .sq.ultima::before { content: ''; position: absolute; inset: 0; background: rgba(255, 235, 59, .45); }
+  .sq.sel::before { content: ''; position: absolute; inset: 0; background: rgba(76, 175, 80, .65); }
+  .sq.xeque::before { content: ''; position: absolute; inset: 0;
+    background: radial-gradient(circle, #ff1744 0%, rgba(255,23,68,.6) 45%, transparent 75%); }
+  .sq .ponto { position: absolute; width: 32%; height: 32%; border-radius: 50%; background: rgba(46, 125, 50, .7);
+    z-index: 2; pointer-events: none; }
+  .sq .anel { position: absolute; inset: 4%; border-radius: 50%; border: .9vmin solid rgba(46, 125, 50, .8);
+    z-index: 2; pointer-events: none; }
+  .sq .coord { position: absolute; font-size: 1.6vmin; font-weight: bold; opacity: .7; pointer-events: none; z-index: 1; }
+  .sq .coord.n { top: 2%; left: 4%; } .sq .coord.l { bottom: 1%; right: 5%; }
+  .sq.claro .coord { color: #b58863; } .sq.escuro .coord { color: #f0d9b5; }
+  .peca { position: relative; z-index: 3; line-height: 1; pointer-events: none;
+    font-family: "Segoe UI Symbol", "DejaVu Sans", "Noto Sans Symbols 2", "Arial Unicode MS", serif; }
+  .peca.w { color: #fff; text-shadow: 0 0 2px #000, 0 0 2px #000, 0 0 1px #000, 1px 2px 2px rgba(0,0,0,.5); }
+  .peca.b { color: #212121; text-shadow: 0 0 2px #fff, 0 0 1px #fff, 1px 2px 2px rgba(0,0,0,.4); }
+  .sq.minha { cursor: grab; }
+  .salta { animation: salta .25s ease-out; }
+  @keyframes salta { 0% { transform: scale(.6); } 70% { transform: scale(1.15); } 100% { transform: scale(1); } }
+
+  .jogador { display: flex; align-items: center; gap: 1.5vmin; background: rgba(255,255,255,.18); color: #fff;
+    border-radius: 2.5vmin; padding: 1vmin 2vmin; border: .6vmin solid transparent; min-height: 7vmin; }
+  .jogador.vez { background: #fff; color: #3e2723; border-color: #ffca28; box-shadow: 0 0 3vmin #ffca28; }
+  .jogador .cor { font-size: clamp(26px, 5vmin, 48px); line-height: 1; }
+  .jogador .nm { font-weight: bold; font-size: clamp(18px, 3.4vmin, 30px); }
+  .jogador .cap { font-size: clamp(16px, 2.8vmin, 26px); letter-spacing: -.1em; min-height: 1em;
+    font-family: "Segoe UI Symbol", "DejaVu Sans", "Noto Sans Symbols 2", serif; }
+  .jogador .info { display: flex; flex-direction: column; align-items: flex-start; }
+  #estado { color: #fff; font-weight: bold; font-size: clamp(20px, 4vmin, 34px); text-shadow: 0 3px 0 #3e2723;
+    text-align: center; }
+  #ligacao { font-size: clamp(13px, 2.2vmin, 18px); color: #fff; opacity: .9; text-align: center; }
+  #ligacao.mal { color: #ffcdd2; font-weight: bold; opacity: 1; }
+  .ferramentas { display: flex; gap: 1.5vmin; flex-wrap: wrap; justify-content: center; }
+  .ferramentas button { border: none; border-radius: 2.5vmin; padding: 1.2vmin 2.4vmin; color: #fff; font-weight: bold;
+    font-size: clamp(14px, 2.6vmin, 22px); box-shadow: 0 .6vmin 0 rgba(0,0,0,.3); }
+  .ferramentas button:active { transform: translateY(.4vmin); box-shadow: 0 .2vmin 0 rgba(0,0,0,.3); }
+  .ferramentas button:disabled { opacity: .45; }
+
+  /* Ao alto (tablet/telemóvel em pé): jogadores em cima e em baixo do tabuleiro */
+  @media (orientation: portrait) {
+    #jogo { flex-direction: column; }
+    #lado { display: contents; }
+    #jogTopo { order: 1; } #tabWrap { order: 2; } #jogBaixo { order: 3; }
+    #estado { order: 0; } #ligacao { order: 4; } .ferramentas { order: 5; }
+    .jogador, #estado { width: var(--tam); }
+    #jogo { gap: 1.2vmin; }
+  }
+
+  #xequeAviso { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+    pointer-events: none; z-index: 10; }
+  #xequeAviso span { font-size: 11vmin; font-weight: bold; color: #fff; background: #e53935; border-radius: 4vmin;
+    padding: 1vmin 5vmin; box-shadow: 0 1vmin 0 #b71c1c; animation: pop 1.2s ease-out forwards; }
+  @keyframes pop { 0% { transform: scale(.3); opacity: 0; } 20% { transform: scale(1.1); opacity: 1; }
+    75% { transform: scale(1); opacity: 1; } 100% { transform: scale(1); opacity: 0; } }
+
+  .modal { position: absolute; inset: 0; background: rgba(0,0,0,.55); display: flex; align-items: center;
+    justify-content: center; z-index: 20; padding: 4vmin; }
+  .caixa { background: #fff8e1; border-radius: 4vmin; padding: 4vmin; text-align: center; display: flex;
+    flex-direction: column; gap: 3vmin; align-items: center; box-shadow: 0 2vmin 0 rgba(0,0,0,.3); max-width: 92vw; }
+  .caixa h2 { margin: 0; font-size: clamp(26px, 6vmin, 54px); color: #4e342e; }
+  .caixa p { margin: 0; font-size: clamp(18px, 3.4vmin, 28px); }
+  .caixa .grande { font-size: clamp(60px, 18vmin, 150px); line-height: 1; }
+  .promo { display: flex; gap: 2vmin; }
+  .promo button { width: clamp(70px, 16vmin, 130px); height: clamp(70px, 16vmin, 130px); border-radius: 3vmin;
+    border: none; background: #f0d9b5; font-size: clamp(50px, 12vmin, 100px); line-height: 1;
+    box-shadow: 0 .8vmin 0 #b58863; }
+</style>
+</head>
+<body>
+
+<!-- Menu inicial -->
+<div id="menu" class="screen">
+  <h1>♞ Xadrez ♛</h1>
+  <p>Como te chamas?</p>
+  <input id="nome" class="nome" maxlength="14" autocomplete="off" placeholder="O teu nome">
+  <div class="row" id="nomesRapidos">
+    <button class="chip" data-nome="Pai">Pai</button>
+    <button class="chip" data-nome="João">João</button>
+    <button class="chip" data-nome="Mãe">Mãe</button>
+  </div>
+  <div class="row">
+    <button class="big verde" id="btCriar"><span class="ico">🏁</span>Começar um jogo</button>
+    <button class="big azul" id="btEntrar"><span class="ico">🔢</span>Entrar com código</button>
+  </div>
+  <div class="row">
+    <button class="big laranja hidden" id="btContinuar"><span class="ico">↩️</span><span id="txtContinuar">Continuar jogo</span></button>
+    <button class="big roxo" id="btLocal"><span class="ico">👨‍👦</span>Os dois neste aparelho</button>
+  </div>
+  <a class="back" href="../../">⬅ Voltar aos jogos</a>
+  <div class="link" id="versao"></div>
+</div>
+
+<!-- Escolher cor -->
+<div id="ecraCor" class="screen hidden">
+  <h2>Com que peças queres jogar?</h2>
+  <p>As brancas começam primeiro.</p>
+  <div class="row">
+    <button class="big cinza" data-cor="w"><span class="ico" style="color:#fff;text-shadow:0 0 3px #000">♚</span>Brancas</button>
+    <button class="big cinza" data-cor="b"><span class="ico" style="color:#212121;text-shadow:0 0 3px #fff">♚</span>Pretas</button>
+    <button class="big laranja" data-cor="?"><span class="ico">🎲</span>À sorte</button>
+  </div>
+  <button class="back" data-voltar>⬅ Voltar</button>
+</div>
+
+<!-- Anfitrião à espera -->
+<div id="ecraEspera" class="screen hidden">
+  <h2>No outro aparelho, escreve este código:</h2>
+  <div class="codigo" id="codigo">····</div>
+  <p>ou aponta a câmara para aqui:</p>
+  <div id="qr"></div>
+  <div class="link" id="linkJogo"></div>
+  <div class="espera" id="txtEspera">A preparar</div>
+  <div class="erro hidden" id="erroEspera"></div>
+  <button class="back" data-voltar>⬅ Cancelar</button>
+</div>
+
+<!-- Entrar com código -->
+<div id="ecraEntrar" class="screen hidden">
+  <h2>Qual é o código?</h2>
+  <input id="digitos" class="digits" inputmode="numeric" maxlength="4" autocomplete="off" readonly>
+  <div class="teclado" id="teclado">
+    <button>1</button><button>2</button><button>3</button>
+    <button>4</button><button>5</button><button>6</button>
+    <button>7</button><button>8</button><button>9</button>
+    <button data-k="apagar">⌫</button><button>0</button><button data-k="ok" style="background:#43a047;color:#fff">OK</button>
+  </div>
+  <div class="espera hidden" id="txtLigar">A ligar</div>
+  <div class="erro hidden" id="erroEntrar"></div>
+  <button class="back" data-voltar>⬅ Voltar</button>
+</div>
+
+<!-- Jogo -->
+<div id="jogo" class="hidden">
+  <div id="tabWrap"><div id="tabuleiro"></div><div id="xequeAviso" class="hidden"><span>Xeque!</span></div></div>
+  <div id="lado">
+    <div id="estado"></div>
+    <div class="jogador" id="jogTopo"><span class="cor"></span><div class="info"><span class="nm"></span><span class="cap"></span></div></div>
+    <div class="jogador" id="jogBaixo"><span class="cor"></span><div class="info"><span class="nm"></span><span class="cap"></span></div></div>
+    <div id="ligacao"></div>
+    <div class="ferramentas">
+      <button class="azul" id="btVoltarAtras">↶ Voltar atrás</button>
+      <button class="laranja" id="btRodar">🔄 Rodar</button>
+      <button class="vermelho" id="btSair">🚪 Sair</button>
+    </div>
+  </div>
+</div>
+
+<!-- Janelas -->
+<div id="modal" class="modal hidden"><div class="caixa" id="caixa"></div></div>
+
+<script src="lib/chess.js"></script>
+<script src="lib/qrcode.js"></script>
+<script src="lib/peerjs.min.js"></script>
+<script src="version.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
