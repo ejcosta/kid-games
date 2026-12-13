@@ -41,6 +41,8 @@
     font-size: clamp(24px, 5vmin, 42px); background: rgba(255,255,255,.9);
     box-shadow: 0 .6vmin 0 rgba(0,0,0,.25); display: flex; align-items: center; justify-content: center; padding: 0; }
   .round:active { transform: translateY(.4vmin); }
+  #hudCoins { background: rgba(0,0,0,.45); color: #ffe082; font-weight: bold; border-radius: 4vmin;
+    padding: .8vmin 2.5vmin; font-size: clamp(18px, 4vmin, 34px); }
   #hudStars { background: rgba(0,0,0,.45); color: #ffeb3b; font-weight: bold; border-radius: 4vmin;
     padding: .8vmin 2.5vmin; font-size: clamp(20px, 5vmin, 40px); }
   #hud .spacer { flex: 1; }
@@ -67,6 +69,17 @@
   .ctl .gas { background: rgba(129,199,132,.9); height: clamp(90px, 22vmin, 180px); }
   .ctl .brake { background: rgba(239,154,154,.9); }
   .ctl .act { border-radius: 50%; background: rgba(79,195,247,.95); }
+  #ctlFoot { right: 2.5vmin; }
+  .ctl .jump { border-radius: 50%; background: rgba(255,213,79,.95); width: clamp(90px, 22vmin, 180px); height: clamp(90px, 22vmin, 180px); }
+  #joy { position: absolute; left: 3vmin; bottom: 3vmin; z-index: 10; width: clamp(130px, 32vmin, 260px); height: clamp(130px, 32vmin, 260px);
+    border-radius: 50%; background: rgba(255,255,255,.28); border: 3px solid rgba(255,255,255,.75); touch-action: none;
+    box-shadow: 0 .8vmin 1.5vmin rgba(0,0,0,.25); }
+  #joyKnob { position: absolute; left: 50%; top: 50%; width: 42%; height: 42%; margin: -21% 0 0 -21%; border-radius: 50%;
+    background: rgba(255,255,255,.92); box-shadow: 0 .6vmin 0 rgba(0,0,0,.3); pointer-events: none; }
+  #btnDoor { position: absolute; right: 2.5vmin; bottom: calc(5vmin + clamp(90px, 22vmin, 180px)); z-index: 10; border: none; cursor: pointer;
+    width: clamp(64px, 14vmin, 120px); height: clamp(64px, 14vmin, 120px); border-radius: 50%; padding: 0;
+    font-size: clamp(30px, 7vmin, 58px); background: rgba(255,255,255,.92); box-shadow: 0 .8vmin 0 rgba(0,0,0,.3); }
+  #btnDoor:active { transform: translateY(.5vmin); }
   #keysHelp { position: absolute; left: 50%; bottom: 1.5vmin; transform: translateX(-50%); color: #fff; z-index: 9;
     background: rgba(0,0,0,.35); padding: .6vmin 2vmin; border-radius: 2vmin; font-size: clamp(12px, 2vmin, 16px); pointer-events: none; }
 </style>
@@ -88,6 +101,7 @@
 <div id="hud" class="hidden">
   <button class="round" id="btnHome" aria-label="Início">🏠</button>
   <div id="hudStars">⭐ 0</div>
+  <div id="hudCoins">🪙 0</div>
   <div class="spacer"></div>
   <button class="round" id="btnSound" aria-label="Som">🔊</button>
   <canvas id="minimap" width="200" height="200"></canvas>
@@ -108,7 +122,13 @@
   <button class="brake" data-key="down" aria-label="Travar e marcha-atrás">⬇</button>
   <button class="gas" data-key="up" aria-label="Acelerar">⬆</button>
 </div>
-<div id="keysHelp" class="hidden">Setas ou WASD para conduzir · Espaço: sirene / água</div>
+<div id="ctlFoot" class="ctl hidden">
+  <button class="act" data-key="action" id="btnAction2" aria-label="Ação">📢</button>
+  <button class="jump" data-key="jump" aria-label="Saltar">⤴️</button>
+</div>
+<div id="joy" class="hidden" aria-label="Andar"><div id="joyKnob"></div></div>
+<button id="btnDoor" class="hidden" aria-label="Sair do carro">🚶</button>
+<div id="keysHelp" class="hidden">Setas ou WASD para conduzir · Espaço: sirene / água · E: sair do carro</div>
 
 <script type="module" src="game.js"></script>
 </body>
