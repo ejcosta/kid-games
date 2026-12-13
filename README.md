@@ -11,16 +11,21 @@ sem publicidade e sem pedidos à internet (funciona offline depois de abrir).
 | 🚓🚒 Cidade dos Heróis | João (7 anos) | [`games/cidade`](games/cidade/) |
 
 ### Cidade 3D
-Uma cidade 3D com estradas, cruzamentos, semáforos, sinais STOP, peões (estilo Lego)
-e trânsito que respeita os semáforos. Colisões com física (cannon-es): carros, caixotes do lixo e cones
-podem ser empurrados.
+Uma cidade 3D com estradas às curvas, uma rotunda, cruzamentos em T, de 4 e de 5 vias, semáforos,
+sinais STOP, peões (estilo Lego) e trânsito que respeita os semáforos e dá a volta à rotunda.
+Céu com nuvens a andar, colinas ao longe e prédios com telhados de telha. Colisões com física (cannon-es):
+carros, caixotes do lixo e cones podem ser empurrados; os carros nunca atravessam os prédios.
 
 - **🚓 Polícia** — perseguir o ladrão em fuga e tocar-lhe 3 vezes (ou ficar encostado) para o apanhar.
 - **🚒 Bombeiros** — ir até ao fogo (caixote do lixo ou prédio inteiro) e apagar com água.
   A água aponta sozinha para o fogo mais perto quando o camião está parado perto; o botão 💧 / Espaço também lança água.
+- **🚶 A pé** — o botão 🚶 (ou tecla E) tira o herói do carro: andar, saltar, apanhar moedas 🪙
+  (10 moedas = 1 estrela), subir às peças de Lego gigantes do parque, dar pontapés nos cones,
+  cumprimentar os peões, apitar (polícia) ou usar a mangueira (bombeiro). 🚓/🚒 ou E para voltar ao carro.
 
-Controlos: botões no ecrã (◀ ▶ para virar, ⬆ acelerar, ⬇ travar/marcha-atrás) ou setas/WASD + Espaço.
-Seta amarela e minimapa mostram para onde ir. Em tablets desliga as sombras para correr mais leve.
+Controlos: botões no ecrã (◀ ▶ virar, ⬆ acelerar, ⬇ travar/marcha-atrás; a pé, círculo para andar e ⤴️ para saltar)
+ou setas/WASD + Espaço (sirene/água no carro, saltar a pé), F (apito/água a pé) e E (sair/entrar).
+Seta amarela e minimapa mostram para onde ir. Em tablets usa sombras e texturas mais leves.
 Bibliotecas incluídas em `games/cidade-3d/lib` (three.js r187 e cannon-es 0.20, licença MIT), sem CDN.
 
 ### Cidade dos Heróis
