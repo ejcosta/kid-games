@@ -2,6 +2,7 @@
 
 Jogos web simples para os miúdos. HTML + JavaScript puro, sem passo de build,
 sem publicidade e sem pedidos à internet (funciona offline depois de abrir).
+A exceção é o Xadrez em dois aparelhos, que precisa de internet para os ligar (ver abaixo).
 
 ## Jogos
 
@@ -9,6 +10,7 @@ sem publicidade e sem pedidos à internet (funciona offline depois de abrir).
 |------|------|-------|
 | 🏙️🚓 Cidade 3D | João (7 anos) | [`games/cidade-3d`](games/cidade-3d/) |
 | 🚓🚒 Cidade dos Heróis | João (7 anos) | [`games/cidade`](games/cidade/) |
+| ♞♛ Xadrez | Pai contra João | [`games/xadrez`](games/xadrez/) |
 
 ### Cidade 3D
 Uma cidade 3D com estradas às curvas, uma rotunda, cruzamentos em T, de 4 e de 5 vias, semáforos,
@@ -40,6 +42,24 @@ Uma cidade feita de peças de Lego com quatro modos:
 Controlo: tocar no ecrã (o carro vai até lá), as setas do ecrã, ou as setas/WASD do teclado.
 Cada missão dá uma ⭐. As instruções também são ditas em voz alta (voz pt-PT do aparelho), para ele não precisar de ler.
 
+### Xadrez
+Xadrez para dois jogadores, cada um no seu aparelho (tablet ou PC), ou os dois no mesmo aparelho.
+
+- **🏁 Começar um jogo** — escolher brancas, pretas ou à sorte. Aparece um código de 4 números e um QR.
+- **🔢 Entrar com código** — no outro aparelho, escrever o código num teclado grande, ou ler o QR com a câmara
+  (o QR abre o link `games/xadrez/?sala=1234`).
+- **👨‍👦 Os dois neste aparelho** — jogo no mesmo ecrã, sem internet.
+
+Ao tocar numa peça aparecem as casas para onde pode ir. O jogo mostra de quem é a vez, assinala a última jogada,
+avisa o xeque e explica o xeque-mate e os empates. Um peão que chega ao fim pode escolher em que peça se transforma.
+**Voltar atrás** só desfaz a jogada se o outro jogador deixar. **Jogar outra vez** troca as cores.
+Se a ligação cair, o jogo volta a ligar sozinho. Quem criou o jogo pode retomá-lo em **Continuar jogo**.
+
+Ligação: [PeerJS](https://peerjs.com/) (WebRTC). O servidor público gratuito do PeerJS (`0.peerjs.com`) só serve
+para os dois aparelhos se encontrarem pelo código. Depois as jogadas vão diretamente de um aparelho para o outro.
+Não precisa de conta nem de chaves.
+Bibliotecas incluídas em `games/xadrez/lib` (PeerJS 1.5.5, chess.js 0.10.3 e qrcode-generator; licenças em `LICENSES.txt`), sem CDN.
+
 ## Correr localmente
 
 Os jogos 3D usam módulos JavaScript, por isso é preciso um servidor (não basta abrir o ficheiro):
@@ -55,5 +75,6 @@ Settings → Pages → *Deploy from a branch* → `main` / `(root)`.
 
 ## Adicionar um jogo novo
 
-1. Criar `games/<nome>/index.html` (e os ficheiros que precisar).
-2. Acrescentar um cartão em `index.html` na raiz.
+1. Criar `games/<nome>/index.html` (e os ficheiros que precisar) e `games/<nome>/version.js`.
+2. Acrescentar um cartão em `index.html` na raiz (com `data-game="<nome>"`) e o `<script>` do `version.js`.
+3. Acrescentar o jogo à tabela e uma secção neste README.
