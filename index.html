@@ -41,6 +41,12 @@
       <p>Do João · polícia, bombeiros, Lego e espaço</p>
       <span class="ver"></span>
     </a>
+    <a class="card" style="background:#6d4c41" href="games/xadrez/" data-game="xadrez">
+      <div class="ico">♞♛</div>
+      <h2>Xadrez</h2>
+      <p>Pai contra João · cada um no seu aparelho</p>
+      <span class="ver"></span>
+    </a>
     <div class="card soon">
       <div class="ico">❓</div>
       <h2>Em breve…</h2>
@@ -50,6 +56,7 @@
   <!-- Versões: cada jogo tem a sua em games/<nome>/version.js -->
   <script src="games/cidade-3d/version.js"></script>
   <script src="games/cidade/version.js"></script>
+  <script src="games/xadrez/version.js"></script>
   <script>
     function dataPT(iso) { var d = iso.split('-'); return d[2] + '/' + d[1] + '/' + d[0]; }
     document.querySelectorAll('[data-game]').forEach(function (card) {
